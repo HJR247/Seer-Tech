@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a Quote | SEER TECH</title>
+<meta name="description" content="Request a quotation from SEER TECH: send your specifications or bill of quantities and our team will come back with a tailored quotation.">
+<meta name="theme-color" content="#071A33">
+<link rel="icon" href="assets/img/seer-mark.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/seer-mark.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="SEER TECH home">
+      <img src="assets/img/seer-logo.png" alt="SEER TECH" width="640" height="282">
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <div class="has-menu">
+        <button class="nav-drop" type="button" aria-expanded="false">Our Solutions <i class="caret" aria-hidden="true"></i></button>
+        <div class="menu">
+          <a href="solutions.html">All four solutions<span>Electrical, panels, smart building, automation</span></a>
+          <a href="div-1.html">Electrical Trading<span>First, second and third fix material</span></a>
+          <a href="div-2.html">MV, DC &amp; LV Panel Manufacturing<span>Type tested to IEC 61439-2</span></a>
+          <a href="div-3.html">Smart Building Solutions<span>BMS, fire alarm, KNX, CCTV</span></a>
+          <a href="div-4.html">Industrial Automation &amp; Power<span>PLC, SCADA, drives, filters</span></a>
+        </div>
+      </div>
+      <a href="industries.html">Industries</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn btn-primary btn-sm" href="quote.html" aria-current="page">Request a Quote</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn-primary btn-sm" href="quote.html">Request a Quote</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero"><div class="wrap"><p class="eyebrow">Request a quote</p><h1>Request a quotation</h1><p class="lead">Send us your specifications or bill of quantities and our team will come back with a tailored quotation.</p></div></section>
+<section class="section"><div class="wrap">
+  <div class="quote-grid">
+    <div class="quote-col">
+      <h2>Get in touch</h2>
+      <div class="quote-item"><p class="label">Email</p><p><a href="mailto:Operation@seertech-sa.com">Operation@seertech-sa.com</a></p></div>
+      <div class="quote-item"><p class="label">Phone</p><p><a href="tel:+966592222349">+966 59 222 2349</a></p></div>
+      <div class="quote-item"><p class="label">Address</p><p>REMB3791 &ndash; Prince Abd El Mohsen Street &ndash; Al Malaz &ndash; Riyadh &ndash; Kingdom of Saudi Arabia</p>
+        <p class="small"><a href="https://www.google.com/maps/search/?api=1&amp;query=Prince%20Abd%20El%20Mohsen%20Street%2C%20Al%20Malaz%2C%20Riyadh%2C%20Saudi%20Arabia" target="_blank" rel="noopener">Open in Google Maps &rarr;</a></p></div>
+      <div class="hero-actions quote-actions">
+        <a class="btn btn-primary" href="tel:+966592222349">Call Now</a>
+        <a class="btn btn-outline" href="mailto:Operation@seertech-sa.com">Email Us</a>
+      </div>
+    </div>
+    <div class="quote-col">
+      <form class="form-card" id="enquiry" novalidate>
+        <h2>Send us your enquiry</h2>
+        <div class="field"><label for="q-name">Name <span>(required)</span></label><input id="q-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="q-email">Email <span>(required)</span></label><input id="q-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="q-interest">I&rsquo;m interested in</label>
+          <select id="q-interest" name="interest">
+            <option value="">Select an option</option>
+            <option>Electrical Trading</option>
+            <option>MV, DC &amp; LV Panel Manufacturing</option>
+            <option>Smart Building Solutions</option>
+            <option>Industrial Automation &amp; Power</option>
+          </select></div>
+        <div class="field"><label for="q-details">Project details <span>(required)</span></label><textarea id="q-details" name="details" required></textarea></div>
+        <button class="btn btn-primary" type="submit">Send enquiry</button>
+        <p class="form-note">This opens your email app with these details filled in, addressed to Operation@seertech-sa.com. Nothing is stored on this website.</p>
+        <p class="form-error" id="q-error" hidden>Please fill in your name, email and project details.</p>
+      </form>
+    </div>
+  </div>
+</div></section>
+<script>
+(function(){
+  var f=document.getElementById('enquiry');
+  if(!f) return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=function(n){var el=f.elements[n];return el?(el.value||'').trim():'';};
+    var err=document.getElementById('q-error');
+    if(!v('name')||!v('email')||!v('details')){ err.hidden=false; return; }
+    err.hidden=true;
+    var subject='Website enquiry: '+(v('interest')||'General')+' - '+v('name');
+    var body='Name: '+v('name')+'\nEmail: '+v('email')+'\nPhone: '+(v('phone')||'-')+
+             '\nInterested in: '+(v('interest')||'-')+'\n\nProject details:\n'+v('details');
+    window.location.href='mailto:Operation@seertech-sa.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="logo-box"><img src="assets/img/seer-logo.png" alt="SEER TECH" width="640" height="282"></span>
+        <p>A Saudi-based engineering and technology company in electrical trading, panel manufacturing, smart building solutions and industrial automation. Powering progress together.</p>
+        <span class="vision">Supporting Saudi Vision 2030</span>
+      </div>
+      <div>
+        <h3>Solutions</h3>
+        <ul>
+          <li><a href="div-1.html">Electrical Trading</a></li>
+          <li><a href="div-2.html">Panel Manufacturing</a></li>
+          <li><a href="div-3.html">Smart Building</a></li>
+          <li><a href="div-4.html">Industrial Automation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="industries.html">Industries</a></li>
+          <li><a href="projects.html">Projects &amp; References</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="foot-contact">
+        <h3>Contact</h3>
+        <p><a href="mailto:Operation@seertech-sa.com">Operation@seertech-sa.com</a><br>
+        <a href="tel:+966592222349">+966 59 222 2349</a><br>
+        REMB3791 &ndash; Prince Abd El Mohsen Street<br>Al Malaz &ndash; Riyadh &ndash; Saudi Arabia</p>
+      </div>
+    </div>
+    <hr class="foot-rule">
+    <div class="foot-bottom">
+      <span>&copy; 2026 SEER TECH. All rights reserved.</span>
+      <span><a href="https://www.seer.com.sa">www.seer.com.sa</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var toggle=document.querySelector('.nav-toggle');
+  var nav=document.getElementById('nav');
+  if(toggle&&nav){
+    toggle.addEventListener('click',function(){
+      var open=nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded',open?'true':'false');
+      toggle.setAttribute('aria-label',open?'Close menu':'Open menu');
+    });
+    nav.addEventListener('click',function(e){
+      if(e.target.tagName==='A'&&nav.classList.contains('open')){
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+  var drop=document.querySelector('.nav-drop');
+  if(drop){
+    drop.addEventListener('click',function(){
+      var exp=drop.getAttribute('aria-expanded')==='true';
+      drop.setAttribute('aria-expanded',exp?'false':'true');
+      drop.parentNode.classList.toggle('expanded',!exp);
+    });
+  }
+})();
+</script>
+</body>
+</html>
